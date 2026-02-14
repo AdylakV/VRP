@@ -11,7 +11,7 @@
     <meta property="og:title" content="V-RP — FiveM Roleplay">
     <meta property="og:description" content="Dołącz do V-RP — serwer FiveM RolePlay.">
     <meta property="og:url" content="https://adylakv.github.io/VRP/">
-    <meta name="theme-color" content="#060e1f">
+    <meta name="theme-color" content="#1a1a1a">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,12 +19,9 @@
 
     <style>
         :root {
-            --deep: #060e1f;
-            --dark: #0a1630;
-            --mid: #0f2348;
-            --blue: #4da6ff;
-            --blue-light: #7ec8ff;
-            --blue-pale: #b3dfff;
+            --deep: #121212;
+            --dark: #1a1a1a;
+            --mid: #252525;
             --font: 'Outfit', system-ui, -apple-system, sans-serif;
         }
 
@@ -52,74 +49,50 @@
             -webkit-font-smoothing: antialiased;
         }
 
-        /* ═══════════ BACKGROUND ═══════════ */
+        /* ═══════════ BACKGROUND (GREY/SILVER) ═══════════ */
         .bg {
             position: fixed;
             inset: 0;
             z-index: 0;
             background:
-                radial-gradient(ellipse 80% 60% at 50% 110%, rgba(77, 166, 255, 0.15) 0%, transparent 100%),
-                radial-gradient(ellipse 60% 50% at 20% -10%, rgba(126, 200, 255, 0.1) 0%, transparent 100%),
-                radial-gradient(circle at 50% 50%, rgba(15, 35, 72, 0) 0%, var(--deep) 100%),
+                radial-gradient(ellipse 80% 60% at 50% 110%, rgba(255, 255, 255, 0.05) 0%, transparent 100%),
+                radial-gradient(circle at 50% 50%, rgba(20, 20, 20, 0) 0%, #000 100%),
                 /* Vignette */
-                linear-gradient(180deg, var(--deep) 0%, var(--dark) 50%, var(--mid) 100%);
+                linear-gradient(180deg, #121212 0%, #1a1a1a 50%, #222 100%);
         }
 
-        /* Ambient subtle light moving */
+        /* Moving fog effect */
         .bg::before {
             content: '';
             position: absolute;
-            width: 100vw;
-            height: 100vh;
-            background: radial-gradient(circle at 50% 50%, rgba(77, 166, 255, 0.08), transparent 60%);
-            animation: ambient 10s ease-in-out infinite alternate;
+            width: 150vw;
+            height: 150vh;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.02) 0%, transparent 60%);
+            animation: fog 20s ease-in-out infinite alternate;
         }
 
-        @keyframes ambient {
+        @keyframes fog {
             from {
-                transform: scale(1);
-                opacity: 0.5;
+                transform: translate(-10%, -10%) scale(1);
             }
 
             to {
-                transform: scale(1.2);
-                opacity: 0.8;
+                transform: translate(10%, 10%) scale(1.2);
             }
         }
 
-        /* ═══════════ GRID (FLAT & CLEAN) ═══════════ */
+        /* ═══════════ GRID (FLAT GREY) ═══════════ */
         .grid-overlay {
             position: fixed;
             inset: 0;
             z-index: 1;
             pointer-events: none;
             background-image:
-                linear-gradient(rgba(77, 166, 255, 0.08) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(77, 166, 255, 0.08) 1px, transparent 1px);
+                linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
             background-size: 40px 40px;
             mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%);
             -webkit-mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%);
-        }
-
-        /* Subtle moving highlight across grid */
-        .grid-overlay::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(circle 800px at var(--x, 50%) var(--y, 50%), rgba(77, 166, 255, 0.15), transparent 60%);
-            animation: grid-glow 8s ease-in-out infinite alternate;
-        }
-
-        @keyframes grid-glow {
-            from {
-                opacity: 0.3;
-                transform: scale(1);
-            }
-
-            to {
-                opacity: 0.6;
-                transform: scale(1.1);
-            }
         }
 
         /* ═══════════ PARTICLES ═══════════ */
@@ -134,28 +107,28 @@
         .particle {
             position: absolute;
             border-radius: 50%;
-            background: radial-gradient(circle, rgba(255, 255, 255, 0.9) 0%, transparent 70%);
+            background: rgba(255, 255, 255, 0.8);
             opacity: 0;
-            animation: rise linear infinite;
+            animation: ash 12s linear infinite;
         }
 
-        @keyframes rise {
+        @keyframes ash {
             0% {
                 opacity: 0;
-                transform: translateY(100vh) scale(0.2);
+                transform: translateY(100vh) rotate(0deg);
             }
 
             20% {
-                opacity: 0.7;
+                opacity: 0.4;
             }
 
             80% {
-                opacity: 0.2;
+                opacity: 0.1;
             }
 
             100% {
                 opacity: 0;
-                transform: translateY(-10vh) scale(0.6);
+                transform: translateY(-10vh) rotate(360deg);
             }
         }
 
@@ -166,7 +139,7 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 40px;
+            gap: 20px;
             text-align: center;
             padding: 20px;
             animation: enter 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
@@ -175,23 +148,22 @@
         @keyframes enter {
             from {
                 opacity: 0;
-                transform: translateY(40px) scale(0.96);
+                transform: translateY(30px);
             }
 
             to {
                 opacity: 1;
-                transform: translateY(0) scale(1);
+                transform: translateY(0);
             }
         }
 
         /* ═══════════ LOGO ═══════════ */
         .logo {
-            max-width: 300px;
-            width: 80%;
+            max-width: 200px;
+            width: 60%;
             height: auto;
-            filter: drop-shadow(0 0 30px rgba(77, 166, 255, 0.4));
-            animation: enter 1s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both,
-                float-logo 6s ease-in-out infinite;
+            filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.15));
+            animation: float-logo 6s ease-in-out infinite;
         }
 
         @keyframes float-logo {
@@ -202,21 +174,21 @@
             }
 
             50% {
-                transform: translateY(-10px);
+                transform: translateY(-8px);
             }
         }
 
-        /* SEO Title (Hidden but accessible) */
-        .sr-only {
-            position: absolute;
-            width: 1px;
-            height: 1px;
-            padding: 0;
-            margin: -1px;
-            overflow: hidden;
-            clip: rect(0, 0, 0, 0);
-            white-space: nowrap;
-            border: 0;
+        /* ═══════════ TITLE TEXT ═══════════ */
+        .title-text {
+            font-size: clamp(3rem, 10vw, 6rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1;
+            color: #fff;
+            margin-top: -10px;
+            margin-bottom: 10px;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+            position: relative;
         }
 
         /* ═══════════ BUTTONS ═══════════ */
@@ -225,7 +197,6 @@
             flex-direction: column;
             align-items: center;
             gap: 16px;
-            animation: enter 1s cubic-bezier(0.16, 1, 0.3, 1) 0.45s both;
         }
 
         .btn {
@@ -242,7 +213,7 @@
             text-decoration: none;
             overflow: hidden;
             isolation: isolate;
-            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: all 0.3s ease;
         }
 
         /* ═══════════ DISCORD — PRO ═══════════ */
@@ -250,42 +221,14 @@
             padding: 22px 56px;
             font-size: clamp(1.1rem, 2.8vw, 1.4rem);
             background: linear-gradient(135deg, #5865F2 0%, #7289da 100%);
-            border: 1px solid rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.1);
             border-radius: 56px;
-            box-shadow:
-                0 0 0 1px rgba(0, 0, 0, 0.2),
-                0 10px 30px -10px rgba(88, 101, 242, 0.6),
-                inset 0 1px 0 rgba(255, 255, 255, 0.2);
-        }
-
-        /* Shine effect */
-        .btn-discord::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 50%;
-            height: 100%;
-            background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.4), transparent);
-            transform: skewX(-20deg);
-            transition: 0.5s;
+            box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.5);
         }
 
         .btn-discord:hover {
-            transform: translateY(-4px) scale(1.02);
-            box-shadow:
-                0 0 0 1px rgba(0, 0, 0, 0.2),
-                0 20px 40px -10px rgba(88, 101, 242, 0.8),
-                inset 0 1px 0 rgba(255, 255, 255, 0.3);
-        }
-
-        .btn-discord:hover::before {
-            left: 150%;
-            transition: 0.7s ease-in-out;
-        }
-
-        .btn-discord:active {
-            transform: translateY(0) scale(0.98);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px -5px rgba(88, 101, 242, 0.5);
         }
 
         /* ═══════════ CONNECT (RED RECT) ═══════════ */
@@ -298,16 +241,13 @@
             color: #fff;
             background: linear-gradient(45deg, #d32f2f, #b71c1c);
             border: 1px solid #ef5350;
-            border-radius: 4px;
-            /* Slight round for aesthetics, or 0 for sharp */
-            box-shadow: 0 4px 15px rgba(183, 28, 28, 0.4);
+            border-radius: 2px;
+            box-shadow: 0 4px 15px rgba(183, 28, 28, 0.3);
         }
 
         .btn-connect:hover {
             background: linear-gradient(45deg, #e53935, #c62828);
-            border-color: #ffcdd2;
-            color: #fff;
-            box-shadow: 0 0 25px rgba(229, 57, 53, 0.6);
+            box-shadow: 0 0 25px rgba(229, 57, 53, 0.5);
             transform: translateY(-2px);
         }
 
@@ -323,7 +263,6 @@
             display: flex;
             align-items: center;
             gap: 16px;
-            animation: enter 1s cubic-bezier(0.16, 1, 0.3, 1) 0.6s both;
         }
 
         .social-link {
@@ -333,16 +272,16 @@
             width: 48px;
             height: 48px;
             border-radius: 50%;
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
             color: rgba(255, 255, 255, 0.5);
             text-decoration: none;
             transition: all 0.3s ease;
         }
 
         .social-link:hover {
-            background: rgba(255, 255, 255, 0.1);
-            border-color: rgba(255, 255, 255, 0.3);
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.4);
             color: #fff;
             transform: translateY(-3px);
             box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
@@ -353,7 +292,6 @@
             height: 22px;
         }
 
-        /* ═══════════ MOBILE ═══════════ */
         @media (max-width: 768px) {
             .btn-connect {
                 display: none;
@@ -361,7 +299,7 @@
 
             .grid-overlay {
                 background-size: 30px 30px;
-                opacity: 0.5;
+                opacity: 0.6;
             }
         }
     </style>
@@ -376,7 +314,9 @@
     <div class="center">
         <!-- Logo -->
         <img src="logo.png" alt="V-RP Logo" class="logo">
-        <h1 class="sr-only">V-RP</h1>
+
+        <!-- Text Title -->
+        <h1 class="title-text">V-RP</h1>
 
         <div class="buttons">
             <a href="https://discord.gg/GxqvpZxJwJ" class="btn btn-discord" target="_blank" rel="noopener noreferrer">
@@ -418,11 +358,11 @@
     <script>
         (function () {
             const c = document.getElementById('particles');
-            for (let i = 0; i < 25; i++) {
+            for (let i = 0; i < 30; i++) {
                 const p = document.createElement('div');
                 p.classList.add('particle');
-                const s = Math.random() * 4 + 2;
-                p.style.cssText = `width:${s}px;height:${s}px;left:${Math.random() * 100}%;animation-duration:${Math.random() * 15 + 10}s;animation-delay:${Math.random() * 15}s;`;
+                const s = Math.random() * 3 + 1;
+                p.style.cssText = `width:${s}px;height:${s}px;left:${Math.random() * 100}%;animation-duration:${Math.random() * 20 + 10}s;animation-delay:${Math.random() * 20}s;`;
                 c.appendChild(p);
             }
         })();
