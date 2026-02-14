@@ -159,10 +159,10 @@
 
         /* ═══════════ LOGO ═══════════ */
         .logo {
-            max-width: 200px;
-            width: 60%;
+            max-width: 380px;
+            width: 90%;
             height: auto;
-            filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.15));
+            filter: drop-shadow(0 0 25px rgba(255, 255, 255, 0.25));
             animation: float-logo 6s ease-in-out infinite;
         }
 
@@ -186,9 +186,28 @@
             line-height: 1;
             color: #fff;
             margin-top: -10px;
-            margin-bottom: 10px;
-            text-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+            margin-bottom: 20px;
+            text-shadow:
+                0 0 10px rgba(255, 255, 255, 0.9),
+                0 0 30px rgba(255, 255, 255, 0.6),
+                0 0 60px rgba(255, 255, 255, 0.4),
+                0 0 100px rgba(255, 255, 255, 0.2);
             position: relative;
+            animation: text-flicker 4s infinite alternate;
+        }
+
+        @keyframes text-flicker {
+
+            0%,
+            100% {
+                opacity: 1;
+                text-shadow: 0 0 10px rgba(255, 255, 255, 0.9), 0 0 30px rgba(255, 255, 255, 0.6);
+            }
+
+            50% {
+                opacity: 0.95;
+                text-shadow: 0 0 15px rgba(255, 255, 255, 1), 0 0 40px rgba(255, 255, 255, 0.7);
+            }
         }
 
         /* ═══════════ BUTTONS ═══════════ */
