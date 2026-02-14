@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 — V-RP</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            height: 100%;
+            overflow: hidden;
+        }
+
+        body {
+            font-family: 'Outfit', system-ui, sans-serif;
+            background: #050e17;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .code {
+            font-size: clamp(4rem, 12vw, 8rem);
+            font-weight: 900;
+            color: white;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.8), 0 0 60px rgba(46, 196, 182, 0.3);
+        }
+
+        .msg {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.6);
+            font-weight: 400;
+        }
+
+        .back {
+            margin-top: 20px;
+            display: inline-flex;
+            padding: 14px 36px;
+            background: linear-gradient(135deg, #1a7a8a, #2ec4b6);
+            color: white;
+            text-decoration: none;
+            border-radius: 60px;
+            font-weight: 600;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 20px rgba(46, 196, 182, 0.3);
+        }
+
+        .back:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 40px rgba(46, 196, 182, 0.5);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrap">
+        <div class="code">404</div>
+        <p class="msg">Nie znaleziono strony.</p>
+        <a href="./" class="back">Wróć na stronę główną</a>
+    </div>
+</body>
+
+</html>
