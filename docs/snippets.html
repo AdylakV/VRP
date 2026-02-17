@@ -509,6 +509,39 @@
                 grid-template-columns: 1fr;
             }
         }
+
+        /* ═══════════ LIGHTBOX ═══════════ */
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            cursor: pointer;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 8px;
+            box-shadow: 0 0 50px rgba(0, 0, 0, 0.8);
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+
+        .lightbox.active img {
+            transform: scale(1);
+        }
     </style>
 </head>
 
@@ -527,21 +560,17 @@
         <!-- SNIPPETS SECTION -->
         <h2 class="section-title">PROJECT LEAKS</h2>
         <div class="snippets-grid">
-            <div class="snippet-card">
-                <div class="snippet-content">
-                    <span class="snippet-placeholder">Nowy system napadów</span>
-                    <span class="snippet-tag">NEW</span>
-                </div>
+            <div class="snippet-card" onclick="openLightbox('tablet1.png')" style="cursor: pointer;">
+                <img src="tablet1.png" alt="Leak 1"
+                    style="width:100%; height:100%; object-fit:cover; transition: transform 0.3s ease;">
             </div>
-            <div class="snippet-card">
-                <div class="snippet-content">
-                    <span class="snippet-placeholder">Customowe Ubrania</span>
-                </div>
+            <div class="snippet-card" onclick="openLightbox('tablet2.png')" style="cursor: pointer;">
+                <img src="tablet2.png" alt="Leak 2"
+                    style="width:100%; height:100%; object-fit:cover; transition: transform 0.3s ease;">
             </div>
-            <div class="snippet-card">
-                <div class="snippet-content">
-                    <span class="snippet-placeholder">Interiory Premium</span>
-                </div>
+            <div class="snippet-card" onclick="openLightbox('tablet3.png')" style="cursor: pointer;">
+                <img src="tablet3.png" alt="Leak 3"
+                    style="width:100%; height:100%; object-fit:cover; transition: transform 0.3s ease;">
             </div>
         </div>
 
@@ -578,17 +607,7 @@
         <div class="faq-section">
             <h2 class="section-title">PYTANIA?</h2>
             <div class="accordion">
-                <!-- FAQ 1 -->
-                <div class="accordion-item">
-                    <button class="accordion-header">
-                        Czy jest wymagany wiek?
-                        <div class="icon-chevron">v</div>
-                    </button>
-                    <div class="accordion-content">
-                        <p>Tak, wymagamy ukończonych 16 lat (lub dojrzałości głosowej i mentalnej) aby utrzymać wysoki
-                            poziom rozgrywki.</p>
-                    </div>
-                </div>
+
                 <!-- FAQ 2 -->
                 <div class="accordion-item">
                     <button class="accordion-header">
@@ -606,8 +625,7 @@
                         <div class="icon-chevron">v</div>
                     </button>
                     <div class="accordion-content">
-                        <p>Dołącz na nasz Discord, zapoznaj się z regulaminem i złóż podanie na Whitelist w odpowiednim
-                            kanale.</p>
+                        <p>Dołącz na nasz Discord i zapoznaj się z regulaminem dostępnym na kanale informacyjnym.</p>
                     </div>
                 </div>
                 <!-- FAQ 4 -->
@@ -620,99 +638,22 @@
                         <p>LSPD (Policja), EMS (Medycy), LSC (Mechanicy) oraz różnorodne organizacje przestępcze.</p>
                     </div>
                 </div>
-                <!-- FAQ 5 -->
-                <div class="accordion-item">
-                    <button class="accordion-header">
-                        Jak wygląda proces Whitelist?
-                        <div class="icon-chevron">v</div>
-                    </button>
-                    <div class="accordion-content">
-                        <p>Proces składa się z podania pisemnego oraz krótkiej rozmowy głosowej sprawdzającej znajomość
-                            regulaminu i pojęć RP.</p>
-                    </div>
-                </div>
+
             </div>
         </div>
 
         <!-- TEAM SECTION -->
         <h2 class="section-title">ZARZĄD SERWERA</h2>
         <div class="team-grid">
-            <!-- REDSAN -->
+            <!-- MAYOR -->
             <div class="team-card">
                 <div class="team-bg"></div>
                 <div class="team-header">
-                    <img src="https://ui-avatars.com/api/?name=redsan&background=333&color=fff" alt="Avatar"
+                    <img src="https://ui-avatars.com/api/?name=Typical+Player&background=333&color=fff" alt="Avatar"
                         class="avatar">
                     <div class="team-info">
-                        <h3>redsan <span class="owner-badge">OWNER</span></h3>
-                        <p>redsan1312</p>
-                        <div class="team-badges">
-                            <span class="badge-dot" style="color:#a29bfe">🟣</span>
-                            <span class="badge-dot" style="color:#55efc4">🟢</span>
-                            <span class="badge-dot">⚪</span>
-                            <span class="badge-dot">🛡️</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="section-label">O MNIE</div>
-                <div class="team-desc">
-                    Główny właściciel serwera. Koordynuje prace administracji.<br>
-                    → <a href="#" class="highlight-link">BaysideRP</a>
-                </div>
-                <div class="section-label">CZŁONEK OD</div>
-                <div class="team-desc">25 lip 2017</div>
-                <div class="section-label">ROLE</div>
-                <div class="role-tags">
-                    <div class="role-tag"><span class="role-dot dot-red"></span>red</div>
-                    <div class="role-tag"><span class="role-dot"></span>.</div>
-                    <div class="role-tag"><span class="role-dot dot-gold"></span>Owner</div>
-                    <div class="role-tag"><span class="role-dot dot-blue"></span>Server Booster</div>
-                    <div class="role-tag"><span class="role-dot dot-green"></span>Whitelist</div>
-                </div>
-            </div>
-
-            <!-- FADZIUUU -->
-            <div class="team-card">
-                <div class="team-bg"></div>
-                <div class="team-header">
-                    <img src="https://ui-avatars.com/api/?name=Fadziuuu&background=333&color=fff" alt="Avatar"
-                        class="avatar">
-                    <div class="team-info">
-                        <h3>Fadziuuu</h3>
-                        <p>fadziuuu</p>
-                        <div class="team-badges">
-                            <span class="badge-dot" style="color:#a29bfe">🟣</span>
-                            <span class="badge-dot" style="color:#55efc4">#</span>
-                            <span class="badge-dot">⚪</span>
-                            <span class="badge-dot">🛡️</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="section-label">O MNIE</div>
-                <div class="team-desc">
-                    Współwłaściciel serwera.
-                </div>
-                <div class="section-label">CZŁONEK OD</div>
-                <div class="team-desc">22 lut 2018</div>
-                <div class="section-label">ROLE</div>
-                <div class="role-tags">
-                    <div class="role-tag"><span class="role-dot"></span>.</div>
-                    <div class="role-tag"><span class="role-dot dot-gold"></span>Owner</div>
-                    <div class="role-tag"><span class="role-dot dot-blue"></span>Whitelist Checker</div>
-                    <div class="role-tag"><span class="role-dot"></span>TEAM BRP</div>
-                    <div class="role-tag"><span class="role-dot dot-green"></span>Whitelist</div>
-                </div>
-            </div>
-
-            <!-- KOPEREQ -->
-            <div class="team-card">
-                <div class="team-bg"></div>
-                <div class="team-header">
-                    <img src="https://ui-avatars.com/api/?name=Kopereq&background=333&color=fff" alt="Avatar"
-                        class="avatar">
-                    <div class="team-info">
-                        <h3>_kopereq/ディル_</h3>
-                        <p>kopereq</p>
+                        <h3>Mayor</h3>
+                        <p>_typical_player_</p>
                         <div class="team-badges">
                             <span class="badge-dot" style="color:#a29bfe">🟣</span>
                             <span class="badge-dot">⚪</span>
@@ -722,21 +663,47 @@
                 </div>
                 <div class="section-label">O MNIE</div>
                 <div class="team-desc">
-                    Project Manager.
+                    <!-- Empty -->
                 </div>
-                <div class="section-label">CZŁONEK OD</div>
-                <div class="team-desc">29 sie 2022</div>
                 <div class="section-label">ROLE</div>
                 <div class="role-tags">
-                    <div class="role-tag"><span class="role-dot"></span>.</div>
-                    <div class="role-tag"><span class="role-dot dot-blue"></span>Project Manager</div>
-                    <div class="role-tag"><span class="role-dot dot-green"></span>Whitelist Checker</div>
-                    <div class="role-tag"><span class="role-dot"></span>TEAM BRP</div>
-                    <div class="role-tag"><span class="role-dot dot-green"></span>Whitelist</div>
+                    <div class="role-tag"><span class="role-dot dot-blue"></span>Mayor</div>
+                    <div class="role-tag"><span class="role-dot"></span>TEAM V-RP</div>
                 </div>
             </div>
 
+            <!-- IMPERATOR -->
+            <div class="team-card">
+                <div class="team-bg"></div>
+                <div class="team-header">
+                    <img src="profiloweimperator.png" alt="Avatar" class="avatar">
+                    <div class="team-info">
+                        <h3>Imperator</h3>
+                        <p>v_imperator_v</p>
+                        <div class="team-badges">
+                            <span class="badge-dot" style="color:#a29bfe">🟣</span>
+                            <span class="badge-dot">⚪</span>
+                            <span class="badge-dot">🛡️</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="section-label">O MNIE</div>
+                <div class="team-desc">
+                    <!-- Empty -->
+                </div>
+                <div class="section-label">ROLE</div>
+                <div class="role-tags">
+                    <div class="role-tag"><span class="role-dot dot-gold"></span>Imperator</div>
+                    <div class="role-tag"><span class="role-dot"></span>TEAM V-RP</div>
+                </div>
+            </div>
         </div>
+
+    </div>
+    </div>
+
+    <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+        <img id="lightbox-img" src="" alt="Lightbox Image">
     </div>
 
     <script>
@@ -747,6 +714,19 @@
                 this.parentElement.classList.toggle('active');
             });
         });
+
+        // Lightbox Logic
+        function openLightbox(src) {
+            const lightbox = document.getElementById('lightbox');
+            const img = document.getElementById('lightbox-img');
+            img.src = src;
+            lightbox.classList.add('active');
+        }
+
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            lightbox.classList.remove('active');
+        }
     </script>
 </body>
 
